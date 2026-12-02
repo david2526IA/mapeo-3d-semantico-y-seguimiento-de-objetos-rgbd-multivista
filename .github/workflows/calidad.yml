@@ -24,5 +24,9 @@ jobs:
         run: python -m ruff format --check .
       - name: Unit tests
         run: python -m unittest discover -v
-
-
+      - name: Install software renderer
+        run: sudo apt-get update && sudo apt-get install -y libosmesa6
+      - name: Verify the HTTP console
+        env:
+          MUJOCO_GL: osmesa
+        run: python verificar_consola.py

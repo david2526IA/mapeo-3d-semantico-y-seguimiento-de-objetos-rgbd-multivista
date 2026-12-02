@@ -11,9 +11,32 @@ from pathlib import Path
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
+import numpy as np
 import uvicorn
 
 from consola import ROOT, create_app
+from evaluar import evaluate
+from multivista import acquire
+
+MIN_IOU_NOMINAL = 0.80
+TOLERANCIA_IOU = 1e-8
+
+
+def referencia_nominal(destino: Path) -> float:
+    """Evalúa fuera de la consola las observaciones del renderizador de esta ejecución."""
+    destino.mkdir()
+    for i, (rgb, depth, ids, rotation, origin) in enumerate(acquire()):
+        np.savez(
+            destino / f"vista-{i}.npz",
+            rgb=rgb,
+            depth=depth,
+            ids=ids,
+            rotation=rotation,
+            origin=origin,
+        )
+    metricas, _ = evaluate(0, 0, False, source=destino)
+    assert metricas[0] == 3, f"Pistas de referencia inesperadas: {metricas[0]}"
+    return metricas[-1]
 
 
 def verify(browser):
@@ -25,6 +48,10 @@ def verify(browser):
             uvicorn.Config(create_app(Path(temp)), log_level="warning")
         )
         worker = threading.Thread(target=server.run, kwargs={"sockets": [sock]})
+        iou_nominal = referencia_nominal(Path(temp) / "nominal")
+        assert iou_nominal >= MIN_IOU_NOMINAL, (
+            f"IoU de referencia {iou_nominal:.6f} por debajo de {MIN_IOU_NOMINAL:.2f}"
+        )
         worker.start()
 
         def api(path, method="GET"):
@@ -65,14 +92,18 @@ def verify(browser):
                         and result["vista"] == 9
                         and result["pistas"] == 3
                     )
-                    assert (
-                        abs(
-                            result["iou_actual"]
-                            - (1 if method == "Oráculo" else 0.8373205741626795)
-                        )
-                        < 1e-8
+                    esperada = 1.0 if method == "Oráculo" else iou_nominal
+                    assert len(result["iou"]) == 9
+                    assert abs(result["iou_actual"] - esperada) < TOLERANCIA_IOU, (
+                        f"{scene} / {method}: IoU {result['iou_actual']:.8f}, "
+                        f"esperada {esperada:.8f} con este renderizador"
                     )
-            assert len(result["historial"]) == 3
+                    print(f"{scene} / {method}: IoU {result['iou_actual']:.6f}.")
+            assert [fila["estado"] for fila in result["historial"]] == [
+                "Completada",
+                "Completada",
+                "Detenida",
+            ]
             if browser:
                 for name, width, height in (
                     ("escritorio", 1440, 1140),

@@ -12,7 +12,7 @@ Instalar las dependencias de operación y ejecutar **python -m g19 servir**. Abr
 
 ![Consola real tras completar la trayectoria nominal simulada](evidencia/consola-escritorio.png)
 
-[Captura móvil](evidencia/consola-movil.png). La prueba HTTP se ejecuta con `python verificar_consola.py`. El argumento opcional `--browser RUTA_A_CHROME` regenera ambas capturas con un historial temporal. Se verificaron instalación limpia en Python 3.11.15, suite base y trayectorias completas desde la API local.
+[Captura móvil](evidencia/consola-movil.png). La prueba HTTP se ejecuta con `python verificar_consola.py`. El argumento opcional `--browser RUTA_A_CHROME` regenera ambas capturas con un historial temporal. Se verificaron instalación limpia en Python 3.11.15, suite base y trayectorias completas desde la API local. La prueba HTTP compara la IoU de la consola con una trayectoria evaluada por lotes bajo el mismo renderizador. En el caso nominal exige tres pistas y una IoU mínima de 0,80. El oráculo debe alcanzar 1,00.
 
 ## Banco analítico
  ¿Qué precisión conserva una nube semántica cuando la cámara RGB-D pierde muestras de profundidad y observa cambios de iluminación? El banco genera dos esferas de color y un plano con oclusión por distancia. Produce una nube etiquetada en metros que puede abrirse en un visor PLY.
