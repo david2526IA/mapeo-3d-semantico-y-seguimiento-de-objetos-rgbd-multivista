@@ -58,3 +58,7 @@ La replicación ejecutó las mismas configuraciones en 20 escenas y 180 vistas. 
 La profundidad ideal alimenta la estimación de pose en las tres condiciones con PnP. Estos datos amplían la validación a cambios de disposición e iluminación con un recorrido compartido. Quedan fuera del alcance las trayectorias independientes y las adquisiciones físicas.
 
 [Protocolo](protocolo-geometria.md) · [Estado del arte](estado-del-arte.md) · [Resumen numérico](../evidencia/reservadas-resumen-geometria.csv) · [Estéreo por vista](../evidencia/reservadas-estereo.csv) · [Odometría por vista](../evidencia/reservadas-odometria.csv) · [ICP por vista](../evidencia/reservadas-error-icp.csv) · [Mapas estéreo](../evidencia/reservadas-mapa-estereo.csv) · [Mapas con odometría](../evidencia/reservadas-mapa-odometria.csv) · [Mapas con ICP](../evidencia/reservadas-mapa-icp.csv)
+
+## Robustez ante el recorrido
+
+[Protocolo, métricas y mapa visual de fallos](robustez-recorridos.md).

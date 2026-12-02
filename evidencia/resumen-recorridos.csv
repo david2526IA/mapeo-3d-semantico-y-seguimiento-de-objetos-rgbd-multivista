@@ -1,0 +1,17 @@
+recorrido,metodo,completadas,sin_resultado,iou_media,identidades_estables
+cerrada,pnp,20,0,0.5842774944663597,18
+cerrada,pnp_icp,20,0,0.817193232188103,20
+cerrada,estereo_conocida,20,0,0.16491053114635365,20
+cerrada,estereo_odometria_rgbd,20,0,0.15449062245015374,20
+nominal,pnp,20,0,0.42648912551243023,11
+nominal,pnp_icp,20,0,0.7951366139190257,18
+nominal,estereo_conocida,20,0,0.16938824923062212,20
+nominal,estereo_odometria_rgbd,20,0,0.1464986018936657,18
+amplia,pnp,20,0,0.12012107628387264,0
+amplia,pnp_icp,20,0,0.1410992112121366,0
+amplia,estereo_conocida,20,0,0.18715762459027382,18
+amplia,estereo_odometria_rgbd,20,0,0.05402268593717715,0
+dispersa,pnp,20,0,0.1914530866986654,0
+dispersa,pnp_icp,20,0,0.22782406432668423,2
+dispersa,estereo_conocida,20,0,0.17478901147061118,20
+dispersa,estereo_odometria_rgbd,20,0,0.058818408809448254,0
