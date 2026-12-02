@@ -1,6 +1,6 @@
 # G19 · Reconstrucción de mapas 3D semánticos y seguimiento de objetos con RGB-D multivista
 
-[Expediente de tesis y evidencias reproducibles](docs/expediente-de-tesis.md)
+[Informe técnico y evidencias reproducibles](docs/informe-tecnico.md)
 
 **English summary.** G19 reconstructs labeled 3D surfaces from simulated RGB-D views and publishes instance maps to ROS 2. Across 20 independently sampled layouts, refining color proposals with SAM 2 increased mean geometric voxel IoU from 0.836 to 0.912. All physical dimensions and optical assumptions are documented; hardware validation remains open.
 
@@ -89,3 +89,7 @@ Ejecutar `python -m g19 --help` para ver las etapas. Para repetir el lote clási
 
 
 **Registro ICP.** Después de la odometría, ejecutar `python -m g19 icp`. El refinamiento punto a plano alinea la profundidad actual con la vista anterior a partir del movimiento PnP. Filtra discontinuidades, limita correspondencias a 25 mm y pondera residuos grandes; un sistema sin rango suficiente conserva la última transformación aceptada. En la trayectoria nominal con profundidad ideal, el error de posición final cayó de 12,50 a 0,70 mm y la IoU geométrica subió de 0,438 a 0,795. Las poses verdaderas se usan para puntuar y fijar el marco inicial. [Errores por vista](evidencia/multivista/error-icp.csv) · [Comparación del mapa](evidencia/multivista/mapa-icp.csv).
+
+## Validación multiescena de profundidad y pose
+
+[Protocolo de replicación](docs/protocolo-geometria.md) · [Resultados agregados y datos por escena](docs/informe-tecnico.md#profundidad-y-pose-en-escenas-reservadas) · [Estado del arte](docs/estado-del-arte.md).

@@ -58,10 +58,10 @@ def refine(source, target, initial):
     return transform
 
 
-def main():
+def main(dest=DEST):
     """Compara poses, errores de centro óptico y fusión con la misma segmentación."""
-    files = sorted(DEST.glob("vista-*.npz"))
-    initial = np.load(DEST / "poses-estimadas.npy")
+    files = sorted(dest.glob("vista-*.npz"))
+    initial = np.load(dest / "poses-estimadas.npy")
     trajectory = [initial[0]]
     previous = None
     errors = []
@@ -80,14 +80,14 @@ def main():
         )
         previous = depth
     np.savetxt(
-        DEST / "error-icp.csv",
+        dest / "error-icp.csv",
         errors,
         delimiter=",",
         header="vista,pnp_mm,pnp_icp_mm",
         comments="",
         fmt=["%d", "%.6f", "%.6f"],
     )
-    with (DEST / "mapa-icp.csv").open("w", newline="") as stream:
+    with (dest / "mapa-icp.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
             [
@@ -101,7 +101,7 @@ def main():
             ]
         )
         for name, poses in (("pnp", initial), ("pnp_icp", trajectory)):
-            scores, _ = evaluate(0, 0, False, poses=poses)
+            scores, _ = evaluate(0, 0, False, poses=poses, source=dest)
             writer.writerow([name, *scores])
 
 

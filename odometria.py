@@ -59,13 +59,13 @@ def estimate(previous, current, depth, camera):
     return transform, len(src), len(idx)
 
 
-def main():
+def main(dest=DEST):
     """Ancla la primera cámara y evalúa las ocho transformaciones estimadas."""
     cv2.setRNGSeed(1901)
     poses = []
     previous = None
     previous_depth = None
-    with (DEST / "odometria.csv").open("w", newline="") as stream:
+    with (dest / "odometria.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
             [
@@ -76,7 +76,7 @@ def main():
                 "error_angular_grados",
             ]
         )
-        for i, path in enumerate(sorted(DEST.glob("vista-*.npz"))):
+        for i, path in enumerate(sorted(dest.glob("vista-*.npz"))):
             with np.load(path) as data:
                 rgb, z, rotation, origin = (
                     data[k] for k in ("rgb", "depth", "rotation", "origin")
@@ -105,8 +105,8 @@ def main():
                 ]
             )
             previous, previous_depth = rgb, z
-    np.save(DEST / "poses-estimadas.npy", poses)
-    with (DEST / "mapa-odometria.csv").open("w", newline="") as stream:
+    np.save(dest / "poses-estimadas.npy", poses)
+    with (dest / "mapa-odometria.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
             [
@@ -120,7 +120,7 @@ def main():
             ]
         )
         for label, sequence in (("conocida", None), ("estimada", poses)):
-            scores, _ = evaluate(0, 0, False, poses=sequence)
+            scores, _ = evaluate(0, 0, False, poses=sequence, source=dest)
             writer.writerow([label, *scores])
 
 

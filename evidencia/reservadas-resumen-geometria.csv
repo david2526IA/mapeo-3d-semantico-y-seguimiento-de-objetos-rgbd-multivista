@@ -1,0 +1,7 @@
+"informe","pose","n","iou_media"
+"reservadas-mapa-estereo","conocida","20","0,16938824923062212"
+"reservadas-mapa-estereo","odometria_rgbd","20","0,14649860189366573"
+"reservadas-mapa-icp","pnp","20","0,42648912551243023"
+"reservadas-mapa-icp","pnp_icp","20","0,7951366139190257"
+"reservadas-mapa-odometria","conocida","20","0,8355820114937836"
+"reservadas-mapa-odometria","estimada","20","0,42648912551243023"
