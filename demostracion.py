@@ -36,6 +36,14 @@ def main():
             150,
         )
     )
+    shots.append(
+        (
+            OUT / "fallo-estereo.png",
+            "Donde falla la profundidad estereo",
+            "Arco amplio | bloque 2 | error absoluto medio: 108 mm",
+            240,
+        )
+    )
     args = [
         "ffmpeg",
         "-v",

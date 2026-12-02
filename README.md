@@ -62,7 +62,7 @@ El [factorial](evidencia/multivista/ablacion.csv) cruza segmentación, ruido axi
 
 En las nueve vistas nominales se crearon tres pistas, con cero cambios y cero ausencias por mayoría. La IoU geométrica fue 0,837 con máscaras automáticas, 0,513 al añadir ruido de profundidad, 0,450 con deriva sola y 0,357 bajo ambas perturbaciones. Son comparaciones pareadas de una trayectoria fija. La deriva se inyecta de forma controlada y la dispersión geométrica depende del tamaño de vóxel. Las condiciones con oráculo acotan el coste de sustituir la segmentación de referencia.
 
-La [demostración](evidencia/demostracion.mp4) muestra el soporte conceptual, las nueve vistas etiquetadas y el banco de profundidad. Regeneración: `python demostracion.py` con FFmpeg en PATH.
+La [demostración](evidencia/demostracion.mp4) dura 40,5 s en 1080p a 30 fps. Muestra el soporte conceptual, las nueve vistas etiquetadas, el banco de profundidad y el caso de mayor error estéreo del estudio de recorridos. Véase el [análisis del fallo](docs/robustez-recorridos.md). Regeneración: `python demostracion.py` con FFmpeg en PATH.
 ## Estimadores y transferencia a ROS 2
 
 **Odometría.** Ejecutar `python odometria.py` tras generar las vistas. La primera pose fija el marco mundial. Las demás se estiman con esquinas Shi–Tomasi, flujo Lucas–Kanade con comprobación de ida y vuelta, profundidad de la vista anterior y PnP con RANSAC y refinamiento. Se excluyen discontinuidades de profundidad. En las ocho transiciones hubo entre 81 y 98 correspondencias aceptadas por RANSAC. El error final fue de 12,5 mm y 1,18°. Con profundidad exacta y segmentación cromática la IoU geométrica bajó de 0,837 a 0,438 al usar la trayectoria estimada. [Errores por vista](evidencia/multivista/odometria.csv).
