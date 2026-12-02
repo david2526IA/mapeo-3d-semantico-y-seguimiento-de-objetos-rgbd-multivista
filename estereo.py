@@ -12,7 +12,7 @@ from multivista import HEIGHT, WIDTH, scene_model
 BASELINE = 0.07
 
 
-def main(dest=DEST, *, seed=None):
+def main(dest=DEST, *, seed=None, save_depth=False, use_odometry=True):
     """Renderiza la cámara derecha y evalúa profundidad y mapa con píxeles válidos."""
     model = scene_model(seed)
     model.cam_mode[0] = mj.mjtCamLight.mjCAMLIGHT_FIXED
@@ -65,6 +65,8 @@ def main(dest=DEST, *, seed=None):
                 ]
             )
             depths.append(z)
+    if save_depth:
+        np.save(dest / "profundidad-estereo.npy", depths)
     with (dest / "mapa-estereo.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
@@ -78,10 +80,10 @@ def main(dest=DEST, *, seed=None):
                 "iou",
             ]
         )
-        for label, poses in (
-            ("conocida", None),
-            ("odometria_rgbd", np.load(dest / "poses-estimadas.npy")),
-        ):
+        conditions = [("conocida", None)]
+        if use_odometry:
+            conditions.append(("odometria_rgbd", np.load(dest / "poses-estimadas.npy")))
+        for label, poses in conditions:
             scores, _ = evaluate(0, 0, False, poses=poses, depths=depths, source=dest)
             writer.writerow([label, *scores])
 

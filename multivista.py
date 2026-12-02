@@ -27,12 +27,12 @@ def scene_model(seed=None):
     return model
 
 
-def acquire(seed=None):
+def acquire(seed=None, *, angles=None):
     """Entrega RGB, Z axial, identidad visible y pose óptica por vista."""
     model = scene_model(seed)
     data = mj.MjData(model)
     with mj.Renderer(model, HEIGHT, WIDTH) as renderer:
-        for angle in np.linspace(-0.85, 0.85, 9):
+        for angle in np.linspace(-0.85, 0.85, 9) if angles is None else angles:
             model.cam_pos[0] = [0.8 * np.sin(angle), -0.8 * np.cos(angle), 0.7]
             mj.mj_forward(model, data)
             renderer.update_scene(data, camera="sensor")

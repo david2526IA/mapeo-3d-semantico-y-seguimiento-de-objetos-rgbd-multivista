@@ -35,9 +35,9 @@ def peak_mib():
     return peak / (2**20 if platform.system() == "Darwin" else 1024)
 
 
-def save_scene(seed, dest):
+def save_scene(seed, dest, *, angles=None):
     """Archiva RGB, Z, identidad y pose de una escena del protocolo."""
-    for i, (rgb, z, ids, r, t) in enumerate(acquire(seed)):
+    for i, (rgb, z, ids, r, t) in enumerate(acquire(seed, angles=angles)):
         np.savez(
             dest / f"vista-{i}.npz", rgb=rgb, depth=z, ids=ids, rotation=r, origin=t
         )
