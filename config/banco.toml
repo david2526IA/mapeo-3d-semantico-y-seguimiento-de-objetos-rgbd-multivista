@@ -1,0 +1,8 @@
+# Parámetros usados en las escenas nominal y reservadas.
+[mapa]
+voxel_m = 0.008
+[segmentacion]
+diferencia_canal = 24
+area_minima_px = 32
+[asociacion]
+solapamiento_minimo = 0.08

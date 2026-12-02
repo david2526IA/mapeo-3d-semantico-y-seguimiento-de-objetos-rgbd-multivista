@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="420" viewBox="0 0 760 420" font-family="sans-serif"><title>IoU geométrica por escena y método</title><rect width="100%" height="100%" fill="#fafbf8"/>
+<text x="35" y="40" font-size="24">IoU geométrica en 20 escenas reservadas</text>
+<text x="35" y="66" font-size="15">Cada línea une las dos mediciones de una escena simulada.</text>
+<path d="M95 355.0h610" stroke="#d4dcd7"/><text x="42" y="360.0">0.75</text>
+<path d="M95 299.99999999999994h610" stroke="#d4dcd7"/><text x="42" y="304.99999999999994">0.80</text>
+<path d="M95 245.00000000000003h610" stroke="#d4dcd7"/><text x="42" y="250.00000000000003">0.85</text>
+<path d="M95 189.99999999999997h610" stroke="#d4dcd7"/><text x="42" y="194.99999999999997">0.90</text>
+<path d="M95 135.00000000000006h610" stroke="#d4dcd7"/><text x="42" y="140.00000000000006">0.95</text>
+<path d="M200 256.0122018857459L600 171.02990033222594" stroke="#728d89" opacity=".6"/><circle cx="200" cy="256.0122018857459" r="4" fill="#aa532b"/><circle cx="600" cy="171.02990033222594" r="4" fill="#146855"/>
+<path d="M200 260.1458216489063L600 177.7851941747573" stroke="#728d89" opacity=".6"/><circle cx="200" cy="260.1458216489063" r="4" fill="#aa532b"/><circle cx="600" cy="177.7851941747573" r="4" fill="#146855"/>
+<path d="M200 251.65109034267914L600 166.59286592865934" stroke="#728d89" opacity=".6"/><circle cx="200" cy="251.65109034267914" r="4" fill="#aa532b"/><circle cx="600" cy="166.59286592865934" r="4" fill="#146855"/>
+<path d="M200 261.2688821752266L600 186.5777777777778" stroke="#728d89" opacity=".6"/><circle cx="200" cy="261.2688821752266" r="4" fill="#aa532b"/><circle cx="600" cy="186.5777777777778" r="4" fill="#146855"/>
+<path d="M200 266.8493150684931L600 181.39300533491405" stroke="#728d89" opacity=".6"/><circle cx="200" cy="266.8493150684931" r="4" fill="#aa532b"/><circle cx="600" cy="181.39300533491405" r="4" fill="#146855"/>
+<path d="M200 263.1264108352145L600 155.61205273069686" stroke="#728d89" opacity=".6"/><circle cx="200" cy="263.1264108352145" r="4" fill="#aa532b"/><circle cx="600" cy="155.61205273069686" r="4" fill="#146855"/>
+<path d="M200 264.05756207674943L600 181.37320720170885" stroke="#728d89" opacity=".6"/><circle cx="200" cy="264.05756207674943" r="4" fill="#aa532b"/><circle cx="600" cy="181.37320720170885" r="4" fill="#146855"/>
+<path d="M200 260.1804341697209L600 179.32659932659928" stroke="#728d89" opacity=".6"/><circle cx="200" cy="260.1804341697209" r="4" fill="#aa532b"/><circle cx="600" cy="179.32659932659928" r="4" fill="#146855"/>
+<path d="M200 257.6923076923077L600 174.87255483106108" stroke="#728d89" opacity=".6"/><circle cx="200" cy="257.6923076923077" r="4" fill="#aa532b"/><circle cx="600" cy="174.87255483106108" r="4" fill="#146855"/>
+<path d="M200 259.8373527762198L600 186.24811349230305" stroke="#728d89" opacity=".6"/><circle cx="200" cy="259.8373527762198" r="4" fill="#aa532b"/><circle cx="600" cy="186.24811349230305" r="4" fill="#146855"/>
+<path d="M200 262.934131736527L600 180.0590667454223" stroke="#728d89" opacity=".6"/><circle cx="200" cy="262.934131736527" r="4" fill="#aa532b"/><circle cx="600" cy="180.0590667454223" r="4" fill="#146855"/>
+<path d="M200 257.5812892184826L600 172.37418956468048" stroke="#728d89" opacity=".6"/><circle cx="200" cy="257.5812892184826" r="4" fill="#aa532b"/><circle cx="600" cy="172.37418956468048" r="4" fill="#146855"/>
+<path d="M200 273.05748403221327L600 190.5610561056105" stroke="#728d89" opacity=".6"/><circle cx="200" cy="273.05748403221327" r="4" fill="#aa532b"/><circle cx="600" cy="190.5610561056105" r="4" fill="#146855"/>
+<path d="M200 273.7636761487965L600 192.4704491725768" stroke="#728d89" opacity=".6"/><circle cx="200" cy="273.7636761487965" r="4" fill="#aa532b"/><circle cx="600" cy="192.4704491725768" r="4" fill="#146855"/>
+<path d="M200 261.9456125595739L600 175.06999391357277" stroke="#728d89" opacity=".6"/><circle cx="200" cy="261.9456125595739" r="4" fill="#aa532b"/><circle cx="600" cy="175.06999391357277" r="4" fill="#146855"/>
+<path d="M200 267.3132224414998L600 170.72868217054264" stroke="#728d89" opacity=".6"/><circle cx="200" cy="267.3132224414998" r="4" fill="#aa532b"/><circle cx="600" cy="170.72868217054264" r="4" fill="#146855"/>
+<path d="M200 258.55955678670364L600 159.33333333333334" stroke="#728d89" opacity=".6"/><circle cx="200" cy="258.55955678670364" r="4" fill="#aa532b"/><circle cx="600" cy="159.33333333333334" r="4" fill="#146855"/>
+<path d="M200 258.16455696202524L600 189.796044499382" stroke="#728d89" opacity=".6"/><circle cx="200" cy="258.16455696202524" r="4" fill="#aa532b"/><circle cx="600" cy="189.796044499382" r="4" fill="#146855"/>
+<path d="M200 249.76082004555806L600 154.18444165621074" stroke="#728d89" opacity=".6"/><circle cx="200" cy="249.76082004555806" r="4" fill="#aa532b"/><circle cx="600" cy="154.18444165621074" r="4" fill="#146855"/>
+<path d="M200 253.2940185341197L600 190.06590772917914" stroke="#728d89" opacity=".6"/><circle cx="200" cy="253.2940185341197" r="4" fill="#aa532b"/><circle cx="600" cy="190.06590772917914" r="4" fill="#146855"/>
+<g text-anchor="middle" font-size="16"><text x="200" y="390">Cromática</text><text x="600" y="390">Cajas cromáticas + SAM 2</text></g></svg>

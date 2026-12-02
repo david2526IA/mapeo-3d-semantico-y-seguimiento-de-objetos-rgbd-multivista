@@ -1,0 +1,12 @@
+{
+  "escenas": 20,
+  "exitos": 20,
+  "wilson95": [
+    0.8388748419471806,
+    1
+  ],
+  "vistas_por_segundo_evaluacion": 40.20338176098921,
+  "pico_residente_MiB": 384.546875,
+  "plataforma": "Windows-10-10.0.26200-SP0",
+  "python": "3.11.15"
+}

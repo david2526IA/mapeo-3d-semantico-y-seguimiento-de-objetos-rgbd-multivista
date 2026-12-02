@@ -1,0 +1,13 @@
+<mujoco model="Banco G19">
+  <visual><map znear=".01" zfar="8"/><global offwidth="640" offheight="480"/></visual>
+  <asset><texture name="cuadricula" type="2d" builtin="checker" rgb1=".22 .24 .27" rgb2=".35 .38 .4" width="128" height="128"/><material name="tablero" texture="cuadricula" texrepeat="8 8"/></asset>
+  <worldbody>
+    <light pos="0 -.6 1.8" dir="0 .3 -1" diffuse=".85 .85 .85"/>
+    <geom name="banco" type="box" pos="0 0 -.025" size=".63 .45 .025" material="tablero"/>
+    <geom name="pieza_A" type="box" pos="-.19 .04 .065" size=".07 .055 .065" rgba=".86 .23 .13 1"/>
+    <geom name="pieza_B" type="box" pos=".18 .1 .065" size=".07 .055 .065" euler="0 0 23" rgba=".86 .23 .13 1"/>
+    <geom name="pieza_C" type="cylinder" pos="0 -.12 .085" size=".06 .085" rgba=".12 .67 .74 1"/>
+    <body name="foco" pos="0 0 .04"/>
+    <camera name="sensor" mode="targetbody" target="foco" pos="0 -.8 .7" fovy="46"/>
+  </worldbody>
+</mujoco>
