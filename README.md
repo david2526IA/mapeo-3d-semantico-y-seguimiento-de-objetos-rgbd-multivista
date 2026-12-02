@@ -1,4 +1,6 @@
-# G19 · Percepción 3D semántica
+# G19 · Reconstrucción de mapas 3D semánticos y seguimiento de objetos con RGB-D multivista
+
+[Expediente de tesis y evidencias reproducibles](docs/expediente-de-tesis.md)
 
 **English summary.** G19 reconstructs labeled 3D surfaces from simulated RGB-D views and publishes instance maps to ROS 2. Across 20 independently sampled layouts, refining color proposals with SAM 2 increased mean geometric voxel IoU from 0.836 to 0.912. All physical dimensions and optical assumptions are documented; hardware validation remains open.
 
