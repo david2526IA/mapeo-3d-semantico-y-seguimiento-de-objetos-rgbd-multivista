@@ -1,0 +1,5 @@
+numpy==2.4.6
+opencv-contrib-python==5.1.0.95
+mujoco==4.0.0
+fastapi==0.165.0
+uvicorn==0.55.0

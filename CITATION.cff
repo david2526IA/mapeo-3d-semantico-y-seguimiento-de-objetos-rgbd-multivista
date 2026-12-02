@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "Para citar este banco de simulación, utiliza estos metadatos."
+title: "G19: percepción 3D semántica multivista"
+authors:
+  - name: "Contribuidores del proyecto G19"
+license: MIT
+type: software

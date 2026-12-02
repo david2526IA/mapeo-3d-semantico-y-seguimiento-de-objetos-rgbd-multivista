@@ -1,0 +1,5 @@
+__pycache__/
+salidas/
+.venv*/
+.ruff_cache/
+*.FCBak
