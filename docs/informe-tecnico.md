@@ -1,4 +1,4 @@
-# Expediente de tesis · G19
+# Informe técnico · G19
 
 ## Reconstrucción de mapas 3D semánticos y seguimiento de objetos con RGB-D multivista
 
@@ -42,3 +42,19 @@ Las [vistas nominales](../evidencia/multivista/) contienen nueve archivos NPZ. S
 La IoU mide ocupación geométrica de superficies visibles discretizadas a 8 mm. El criterio de identidad por mayoría puede ocultar errores de borde y fragmentos menores. Las cajas de SAM 2 se originan en el detector cromático, así que el aumento de IoU caracteriza el refinamiento de esas propuestas. El intervalo bootstrap usa pares de una misma escena. Las ablaciones de estéreo, odometría e ICP se ejecutaron sobre la trayectoria nominal.
 
 Todos los datos de percepción proceden de simulación. Quedan por validar la transferencia a un sensor físico, la robustez a nuevos materiales y clases, y la fabricación, calibración y rigidez del soporte. Las capturas muestran la aplicación y el simulador. Cycles muestra el diseño mecánico conceptual. La licencia, las dependencias externas y la procedencia se documentan aparte. [Procedencia](procedencia.md) · [Arquitectura](arquitectura.md) · [Decisiones](decisiones.md)
+
+## Profundidad y pose en escenas reservadas
+
+La replicación ejecutó las mismas configuraciones en 20 escenas y 180 vistas. La tabla muestra medias de IoU geométrica, con cada escena ponderada por igual.
+
+| Profundidad en fusión | Pose | IoU media |
+|---|---|---:|
+| Exacta | Conocida | 0,84 |
+| Exacta | PnP RGB-D | 0,43 |
+| Exacta | PnP RGB-D e ICP | 0,80 |
+| Estéreo | Conocida | 0,17 |
+| Estéreo | PnP RGB-D | 0,15 |
+
+La profundidad ideal alimenta la estimación de pose en las tres condiciones con PnP. Estos datos amplían la validación a cambios de disposición e iluminación con un recorrido compartido. Quedan fuera del alcance las trayectorias independientes y las adquisiciones físicas.
+
+[Protocolo](protocolo-geometria.md) · [Estado del arte](estado-del-arte.md) · [Resumen numérico](../evidencia/reservadas-resumen-geometria.csv) · [Estéreo por vista](../evidencia/reservadas-estereo.csv) · [Odometría por vista](../evidencia/reservadas-odometria.csv) · [ICP por vista](../evidencia/reservadas-error-icp.csv) · [Mapas estéreo](../evidencia/reservadas-mapa-estereo.csv) · [Mapas con odometría](../evidencia/reservadas-mapa-odometria.csv) · [Mapas con ICP](../evidencia/reservadas-mapa-icp.csv)

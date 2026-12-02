@@ -7,14 +7,14 @@ import mujoco as mj
 import numpy as np
 
 from evaluar import DEST, evaluate
-from multivista import HEIGHT, ROOT, WIDTH
+from multivista import HEIGHT, WIDTH, scene_model
 
 BASELINE = 0.07
 
 
-def main():
+def main(dest=DEST, *, seed=None):
     """Renderiza la cámara derecha y evalúa profundidad y mapa con píxeles válidos."""
-    model = mj.MjModel.from_xml_path(str(ROOT / "simulacion/banco.xml"))
+    model = scene_model(seed)
     model.cam_mode[0] = mj.mjtCamLight.mjCAMLIGHT_FIXED
     data = mj.MjData(model)
     matcher = cv2.StereoSGBM_create(
@@ -32,13 +32,13 @@ def main():
     depths = []
     with (
         mj.Renderer(model, HEIGHT, WIDTH) as renderer,
-        (DEST / "estereo.csv").open("w", newline="") as stream,
+        (dest / "estereo.csv").open("w", newline="") as stream,
     ):
         writer = csv.writer(stream)
         writer.writerow(
             ["vista", "pixeles_objeto", "validos", "cobertura", "mae_mm", "rmse_mm"]
         )
-        for i, path in enumerate(sorted(DEST.glob("vista-*.npz"))):
+        for i, path in enumerate(sorted(dest.glob("vista-*.npz"))):
             with np.load(path) as d:
                 left, rot, pos, gt, ref = (
                     d[k] for k in ("rgb", "rotation", "origin", "ids", "depth")
@@ -65,7 +65,7 @@ def main():
                 ]
             )
             depths.append(z)
-    with (DEST / "mapa-estereo.csv").open("w", newline="") as stream:
+    with (dest / "mapa-estereo.csv").open("w", newline="") as stream:
         writer = csv.writer(stream)
         writer.writerow(
             [
@@ -80,9 +80,9 @@ def main():
         )
         for label, poses in (
             ("conocida", None),
-            ("odometria_rgbd", np.load(DEST / "poses-estimadas.npy")),
+            ("odometria_rgbd", np.load(dest / "poses-estimadas.npy")),
         ):
-            scores, _ = evaluate(0, 0, False, poses=poses, depths=depths)
+            scores, _ = evaluate(0, 0, False, poses=poses, depths=depths, source=dest)
             writer.writerow([label, *scores])
 
 

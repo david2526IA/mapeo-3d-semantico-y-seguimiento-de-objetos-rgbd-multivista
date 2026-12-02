@@ -16,14 +16,20 @@ if not np.isfinite(VOXEL) or VOXEL <= 0:
     raise ValueError("El tamaño del vóxel debe ser finito y positivo")
 
 
-def acquire(seed=None):
-    """Entrega RGB, Z axial, identidad visible y pose óptica por vista."""
+def scene_model(seed=None):
+    """Construye la misma escena para los dos ojos del par estéreo."""
     model = mj.MjModel.from_xml_path(str(ROOT / "simulacion/banco.xml"))
     if seed is not None:
         rng = np.random.default_rng(seed)
         for name in ("pieza_A", "pieza_B", "pieza_C"):
             model.geom(name).pos[:2] += rng.uniform(-0.045, 0.045, 2)
         model.light_diffuse[0] *= rng.uniform(0.65, 1.15)
+    return model
+
+
+def acquire(seed=None):
+    """Entrega RGB, Z axial, identidad visible y pose óptica por vista."""
+    model = scene_model(seed)
     data = mj.MjData(model)
     with mj.Renderer(model, HEIGHT, WIDTH) as renderer:
         for angle in np.linspace(-0.85, 0.85, 9):
